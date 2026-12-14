@@ -562,6 +562,22 @@
   font-size: 1.08rem;
 }
 
+.skill-layer h3 a {
+  text-decoration: underline;
+  text-decoration-color: var(--border-medium);
+  text-underline-offset: 4px;
+}
+
+.skill-layer h3 a:is(:hover, :focus-visible) {
+  color: var(--color-primary);
+  text-decoration-color: currentColor;
+}
+
+.skill-layer p {
+  margin-bottom: var(--spacing-md);
+  font-size: 0.94rem;
+}
+
 [data-theme="dark"] .skills-system-map {
   border-color: rgba(245, 245, 247, 0.1);
   background:
@@ -669,6 +685,34 @@
   line-height: 1.65;
 }
 
+.project-role p + p {
+  margin-top: var(--spacing-sm);
+}
+
+.gap-errors {
+  width: 100%;
+  margin: var(--spacing-md) 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+.gap-errors caption,
+.gap-errors th:first-child {
+  text-align: left;
+}
+
+.gap-errors caption {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.gap-errors :is(th, td) {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-medium);
+}
+
 .project-tags {
   display: flex;
   flex-wrap: wrap;
@@ -689,13 +733,18 @@
 
 .project-actions {
   display: flex;
-  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
 }
 
 .project-actions .btn {
-  min-width: 136px;
-  padding: 10px var(--spacing-md);
+  min-width: 100px;
+  padding: 10px 12px;
   font-size: 0.9rem;
+}
+
+.project-actions .btn:only-child {
+  min-width: 136px;
 }
 
 .project-preview-frame {
@@ -793,6 +842,48 @@
 
 .cvat-example li:last-child {
   color: #b4c2d6;
+}
+
+.project-evidence {
+  width: 94%;
+  padding: 6%;
+  container-type: inline-size;
+  border-radius: var(--radius-lg);
+  background: #142237;
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-evidence figcaption {
+  color: #a3c4ff;
+  font-weight: 600;
+  font-size: max(12px, 3.8cqw);
+}
+
+.project-evidence h4 {
+  margin: 1cqw 0 4cqw;
+  font-size: max(15px, 6.2cqw);
+}
+
+.project-evidence dl > div {
+  border-top: 1px solid #ffffff30;
+  padding: 2.4cqw 0;
+}
+
+.project-evidence dt {
+  color: #c2d0e3;
+  font-size: max(12px, 4.1cqw);
+}
+
+.project-evidence dd {
+  font-size: max(15px, 5.7cqw);
+  font-weight: 700;
+}
+
+.project-evidence p {
+  color: #b4c2d6;
+  font-size: max(12px, 3.8cqw);
 }
 
 .project-visual-canvas {
@@ -1790,6 +1881,22 @@ html[lang="ko"] :is(#hero, #about, #focus, #skills, #projects, #contact) :is(p, 
 }
 
 @media (max-width: 480px) {
+  .project-preview-frame:has(.project-evidence) {
+    aspect-ratio: auto;
+  }
+  .project-preview:has(.project-evidence) {
+    position: relative;
+    padding: 12px;
+  }
+  .project-evidence {
+    width: 100%;
+    padding: 5%;
+    line-height: 1.4;
+    border-radius: var(--radius-md);
+  }
+  .project-evidence dl > div {
+    padding: 2cqw 0;
+  }
   .header-actions {
     gap: var(--spacing-sm);
   }
